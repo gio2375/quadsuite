@@ -1,0 +1,4 @@
+Questa sezione e' per creare pacchetti d'installazione detti "UPDATE".
+Il setup ospitato DEVE installare solo l'aggiornamento, non la parte core, quindi deve essere del tipo "quad2_update-x.x.x.exe"
+Il file VERSION deve contenere la versione del quad.
+Lo zip deve essere del tipo "quad2-inst-x.x.x.zip"

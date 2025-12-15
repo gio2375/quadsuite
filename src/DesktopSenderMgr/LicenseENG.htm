@@ -1,0 +1,163 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+<link type="text/css" rel="stylesheet" href="res:/CSS/#141" />
+<SCRIPT src="res:/JS/#140" type=text/javascript></SCRIPT>
+<script type="text/javascript">
+    function pageAbort() {
+        //       eventFire(document.getElementById("ButtonAbort"), "click");
+        try {
+            alert('pageAbort');
+            window.external.pageAbort();
+        } catch (e) { alert('error on pageAbort: ' + e); }
+    }
+
+    function eventFire(el, etype) {
+        if (el.fireEvent) {
+            el.fireEvent('on' + etype);
+        } else {
+            var evObj = document.createEvent('Events');
+            evObj.initEvent(etype, true, false);
+            el.dispatchEvent(evObj);
+        }
+    }
+
+
+
+    function saveLicense() {
+        var product_key, license_key;
+        try {      
+            license_key = document.getElementById('license_key').value;
+            if (license_key == '') {
+                alert("A valid activation code must be entered");
+                return;
+            }
+            window.external.salvaLicenza(license_key);                                                                        
+        } catch (e) { alert(e); }
+    }
+
+    function filterMappaKeys(e) {
+        var evtobj = window.event ? event : e;
+        var keyCode = evtobj.keyCode;
+        return ((keyCode == 45) || //-
+					(keyCode == 95) || //_
+					(keyCode >= 48 && keyCode <= 57) || //0-9
+					(keyCode >= 65 && keyCode <= 90) || //A-Z
+					(keyCode >= 97 && keyCode <= 122)  //a-z
+					);
+    }
+
+    function filterLabelKeys(e) {
+        var evtobj = window.event ? event : e;
+        var keyCode = evtobj.keyCode;
+        //		alert(keyCode);
+        return ((keyCode == 32) || //space
+					(keyCode == 33) || //!
+					(keyCode == 35) || //#
+					(keyCode == 36) || //$
+					(keyCode >= 39 && keyCode <= 47) || //'()*+,-./
+					(keyCode >= 48 && keyCode <= 57) || //0-9
+					(keyCode == 58) || //:
+					(keyCode == 59) || //;
+					(keyCode == 61) || //=
+					(keyCode == 63) || //?
+					(keyCode >= 65 && keyCode <= 90) || //A-Z
+					(keyCode == 91) || //[
+					(keyCode == 93) || //]
+					(keyCode == 95) || //_
+					(keyCode >= 97 && keyCode <= 122)  //a-z
+				);
+    }
+
+    function filterNumberKeys(e) {
+        var evtobj = window.event ? event : e;
+        var keyCode = evtobj.keyCode;
+        return (keyCode >= 48 && keyCode <= 57); //solo i numeri
+    }
+ 
+      
+</script>
+</head>
+<body class='thebody' id="LicenseDialog">
+
+<div id="div_inactive" style="background: transparent;position:relative;top:0;left:0;z-index:998;display:block;" >
+    <table width="100%">
+        <tr>
+            <td align="center" valign="middle">
+                <h1 style="color:#888888;">Desktop Sender Registration and Activation</h1>
+            </td> 
+        </tr>  
+        <!--tr>
+            <td align="center" valign="middle">&nbsp;</td> 
+        </tr--> 
+    </table>        
+	<fieldset id="Fieldset2" style="margin:2px 2px 2px 2px;">										  
+        <table width="100%">
+            <tr>
+                <td colspan="1" align="right" >Status</td>
+                <td align="center" valign="middle">
+                    <div id="div_stato_licenza">
+                    <h3 style="color:#C3DAF9;">Product not active</h3>                     
+                    </div>            
+                    
+                </td> 
+            </tr>
+            <tr>
+                <td colspan="1" align="right" >Product Code</td>
+                <td align="center" valign="middle">
+                    <div id="div_product_key">
+                    <input name="product_key" value="" size="16"/>                    
+                    </div>
+                   
+                </td>            
+           </tr> 
+            <tr>
+                <td colspan="1" align="right" >Activation Code</td>
+                <td align="center" valign="middle">
+                    <div id="div_old_license">
+                    <input name="old_license_key" value="" size="55"/>                    
+                    </div>
+                </td>            
+           </tr>                                               
+        </table>
+    </fieldset>        
+	<fieldset id="Fieldset1" style="margin:2px 2px 2px 2px;">
+		<legend>Registration</legend> 											  
+        <table width="100%">
+            <tr>
+                <td colspan="1" align="right" >New Activation Code</td>
+                <td align="left" >
+                    <div id="div_license">
+                    <input name="license_key" value="" size="60"/>                    
+                    </div>
+                </td>            
+                <td colspan="2" align="right" valign="middle">
+                    <img src="res:/PNG/#137" id="ButtonChangeLicense" onclick="saveLicense();" alt="Save" style="cursor:pointer" width="48px" height="48px"/>
+                </td>                      
+           </tr> 
+            <tr>          
+                <td colspan="3" align="left">N.B.: entering an incorrect activation code can compromise operation</td>                     
+           </tr> 
+            <tr>          
+                <td colspan="3" align="left">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;before an update, it is recommended to take note of the current codes</td>                     
+           </tr>                                                                
+        </table>
+	</fieldset>	
+
+
+</div>
+
+<div id="div1" style="background: transparent;position:relative;top:0;left:0;z-index:998;display:block;" >
+    
+    <table width="100%">
+        <tr>
+            <td align="left" valign="middle">
+                <img src="res:/PNG/#136" id="ButtonSettings" alt="Back" style="cursor:pointer" width="48px" height="48px"/>
+            </td>
+
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>

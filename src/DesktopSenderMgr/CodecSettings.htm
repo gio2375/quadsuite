@@ -1,0 +1,196 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+<link type="text/css" rel="stylesheet" href="res:/CSS/#141" />
+<SCRIPT src="res:/JS/#140" type=text/javascript></SCRIPT>
+<script type="text/javascript">
+
+
+
+    function initSettings(codec, codecDescription, width, height, bitrate,
+                          framerate, gop, audioActive) {
+        try {
+            document.getElementById('codecDescription').value = codecDescription;
+            document.getElementById('width').value = width;
+            document.getElementById('height').value = height;
+            document.getElementById('bitrate').value = bitrate;
+            document.getElementById('framerate').value = framerate;
+            document.getElementById('gop').value = gop;
+            document.getElementById('audioActive').value = audioActive;
+        } catch (e) { alert(e); }
+    } 
+
+    function saveSettings() {
+        var width, height, bitrate,
+          framerate, gop, audioActive;
+        try {       
+            width = document.getElementById('width').value;
+            if (width == '') {
+                alert("E' necessario inserire le dimensioni");
+                return;
+            }
+            height = document.getElementById('height').value;
+            if (height == '') {
+                alert("E' necessario inserire le dimensioni");
+                return;
+            }
+            bitrate = document.getElementById('bitrate').value;
+            if (bitrate == '') {
+                alert("E' necessario inserire il bitrate");
+                return;
+            }
+            framerate = document.getElementById('framerate').value;
+            if (framerate == '') {
+                alert("E' necessario inserire il framerate");
+                return;
+            }
+            gop = document.getElementById('gop').value;
+            if (gop == '') {
+                alert("E' necessario inserire il group of pictures");
+                return;
+            }
+
+            audioActive = document.getElementById('audioActive').value;
+
+
+            window.external.salvaImpostazioniCodec('' + width, '' + height, '' + bitrate,
+                                              '' + framerate, '' + gop, audioActive);                                                                        
+        } catch (e) { alert(e); }
+    }
+
+    function filterMappaKeys(e) {
+        var evtobj = window.event ? event : e;
+        var keyCode = evtobj.keyCode;
+        return ((keyCode == 45) || //-
+					(keyCode == 95) || //_
+					(keyCode >= 48 && keyCode <= 57) || //0-9
+					(keyCode >= 65 && keyCode <= 90) || //A-Z
+					(keyCode >= 97 && keyCode <= 122)  //a-z
+					);
+    }
+
+    function filterLabelKeys(e) {
+        var evtobj = window.event ? event : e;
+        var keyCode = evtobj.keyCode;
+        //		alert(keyCode);
+        return ((keyCode == 32) || //space
+					(keyCode == 33) || //!
+					(keyCode == 35) || //#
+					(keyCode == 36) || //$
+					(keyCode >= 39 && keyCode <= 47) || //'()*+,-./
+					(keyCode >= 48 && keyCode <= 57) || //0-9
+					(keyCode == 58) || //:
+					(keyCode == 59) || //;
+					(keyCode == 61) || //=
+					(keyCode == 63) || //?
+					(keyCode >= 65 && keyCode <= 90) || //A-Z
+					(keyCode == 91) || //[
+					(keyCode == 93) || //]
+					(keyCode == 95) || //_
+					(keyCode >= 97 && keyCode <= 122)  //a-z
+				);
+    }
+
+    function filterNumberKeys(e) {
+        var evtobj = window.event ? event : e;
+        var keyCode = evtobj.keyCode;
+        return ((keyCode == 45)||(keyCode >= 48 && keyCode <= 57)); //solo i numeri o meno
+    }
+ 
+      
+</script>
+</head>
+<body class='thebody' id="CodecSettingsDialog">
+
+<div id="div_inactive" style="background: transparent;position:relative;top:0;left:0;z-index:998;display:block;" >
+    <table width="100%">
+        <tr>
+            <td colspan="1" align="center" valign="middle"><h2>Impostazioni Codifica</h2></td>          
+       </tr> 
+    </table>										  
+    <table width="100%">
+       <tr>
+           <td colspan="3" align="center">
+               <fieldset style="margin:2px 2px 2px 2px;">
+                <legend>Video</legend>
+                <table width="100%" cellpadding="3" cellspacing="3">
+                    <tr>
+                        <td colspan="2" align="center" valign="bottom">Codec</td>
+                        <td colspan="1" align="center" valign="bottom">Dimensioni Frame (W x H)</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" align="center" valign="top">
+                            <!--div id="div_codec">
+                            <select name='codec' id='codec' style="width:400px;">
+                                <option value=''>Selezionare..</option>
+                            </select>                     
+                            </div-->
+                           <input name="codecDescription" value="" size="60"  readonly="readonly" />
+                        </td>                    
+                        <td align="center" valign="top">
+                            <input name="width" value="" size="5" onkeypress="return filterNumberKeys(event);"/> x <input name="height" value="" size="5" onkeypress="return filterNumberKeys(event);"/> 
+                        </td>               
+                   </tr>
+                    <tr>
+                        <td colspan="1" align="center" valign="bottom">Bitrate (kbps)</td>
+                        <td colspan="1" align="center" valign="bottom">Framerate (frame/sec)</td>                    
+                        <td colspan="1" align="center" valign="bottom">GOP (in frames)</td>
+                    </tr> 
+                    <tr>
+                        <td align="center" valign="top">
+                            <input name="bitrate" value="" size="6" onkeypress="return filterNumberKeys(event);"/>
+                        </td>
+                        <td align="center" valign="top">
+                            <input name="framerate" value="" size="3" onkeypress="return filterNumberKeys(event);"/>
+                        </td>                     
+                        <td align="center" valign="top">
+                            <input name="gop" value="" size="3" onkeypress="return filterNumberKeys(event);"/>
+                        </td>             
+                   </tr>  
+                   <!--tr>
+                    <td colspan="3" align="left">N.B.: i codec "MPEG1" and "MJPEG" richiedono un frame rate minimo di 20 fps</td>           
+                   </tr-->                   
+                </table>                    
+               </fieldset>
+           </td>
+       </tr>
+    </table>
+    <table width="0%">       
+       <tr>
+           <td colspan="1" align="left" valign="top">
+            <fieldset id="Fieldset7" style="margin:2px 2px 2px 2px;">
+                <legend>Audio</legend> 
+                 <table width="0%">
+                    <tr>
+                       <td align="left" valign="top">
+                            <select name='audioActive' id='audioActive' >
+                                <option value='1' >Audio attivo</option>
+                                <option value='0' >Nessun audio</option>
+                            </select>
+                        </td>	
+
+                    </tr>
+                </table>		            
+            </fieldset>                
+           </td>
+       </tr>                                            
+    </table>
+			
+</div>
+
+<div id="div1" style="background: transparent;position:relative;top:0;left:0;z-index:998;display:block;" >
+    
+    <table width="100%">
+        <tr>
+            <td align="left" valign="middle">
+                <img src="res:/PNG/#136" id="ButtonSettings" alt="Indietro" style="cursor:pointer" width="48px" height="48px"/>
+            </td>
+           <td align="right" valign="middle">
+                <img src="res:/PNG/#137" id="ButtonChangeSettings" onclick="saveSettings();" alt="Modifica" style="cursor:pointer" width="48px" height="48px"/>
+            </td>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,190 @@
+*TEMPLATE*
+NAME=Sample
+
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//		la mancanza del tag abilita i seguenti valori di default
+//*CODEC*				(vuoto)
+//*SDP_PARAMS*			(vuoto)
+//*SDP_AUDIO_PARAMS*	(vuoto)
+//*SDP_VIDEO_PARAMS*	(vuoto)
+//ID					(vuoto)
+//DESCRIPTION			(H264 on UDP Layer)
+//CODEC					(H264 video)
+//CODEC_DESCRIPTION		(H264)
+//AGENT					(UDP Multicast/Sender)
+//TRANSMISSION			(valori ammessi: rtpu, rtpm, udp.  default: udp)
+//TRANSMISSION_DESCRIPTION	(H264 - UDP)
+//AUDIO_INPUT_PARAMS	(vuoto)
+//AUDIO_OUTPUT_PARAMS	-an
+//VIDEO_INPUT_PARAMS	-f dshow -framerate $FPS$ -i video="$VDSHOW$"
+//VIDEO_OUTPUT_PARAMS	-threads 0 -c:v libx264 -preset:v ultrafast -tune zerolatency -tune fastdecode -b:v $BITRATE$k -g $GOP$ -pix_fmt yuv420p -f mpegts udp://$VIDEO_ADDRESS$:$VIDEO_PORT$
+//EXTERNAL_SDP			(0  nessun sdp esterno)
+//VIDEO_ONLY			(0  accetta anche l'audio)
+//PARAMS				-v 0 $AUDIO_INPUT_PARAMS$ $VIDEO_INPUT_PARAMS$ $AUDIO_OUTPUT_PARAMS$ $VIDEO_OUTPUT_PARAMS$
+//
+//		variabili
+//$VDSHOW$					video directshow source
+//$VIDEO_ADDRESS$			video address destination
+//$VIDEO_PORT$				video port destination
+//$FPS$						framerate
+//$WIDTH$					larghezza del frame
+//$HEIGHT$					altezza del frame
+//$BITRATE$					birate in kbps
+//$GOP$						group of pictures
+//$ADSHOW$					audio directshow source
+//$GRABBER_PARAMS$			parametri grabber 
+//$AUDIO_PORT$				audio port destination
+//$AUDIO_INPUT_PARAMS$		parametri audio di ingresso 
+//$VIDEO_INPUT_PARAMS$		parametri video di ingresso
+//$AUDIO_OUTPUT_PARAMS$ 	parametri audio di uscita
+//$VIDEO_OUTPUT_PARAMS$		parametri video di uscita
+//$AUDIO_SDP$			 	parametri audio nell'sdp
+//$VIDEO_SDP$				parametri video nell'sdp
+//$SDP_PATH$				path dell'sdp da salvare
+//				pre-processore
+//{noLF}			non inserisce il line-feed (\n) alla fine
+//{CRLF}			inserisce \r\n alla fine
+//				espressioni
+//<EXPR>			espressione numerica	(es: <EXPR>$FMSTOP$ - 25</EXPR>  = FMSTOP - 1 sec)
+				funzioni
+//<FUNCTION_x>		funzioni ammesse: trimCR, trimLF, trimEOL, LF2CRLF, trimRight, trimLeft, escape, round, trunc, floor, ceil
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+////////////////////////////////////////////////////////////////////////////////
+*CODEC*
+ID=H264_udp
+DESCRIPTION=H264 codec - streaming on UDP Layer (default)
+CODEC=H264 video
+CODEC_DESCRIPTION=H264
+AGENT=UDP Multicast/Sender
+TRANSMISSION=udp
+TRANSMISSION_DESCRIPTION=UDP Layer
+AUDIO_INPUT_PARAMS=-f dshow -i audio="$ADSHOW$"
+AUDIO_OUTPUT_PARAMS=-c:a aac -strict -2 -ac 2 -ab 128k
+//VIDEO_OUTPUT_PARAMS=-s $WIDTH$x$HEIGHT$ -c:v libx264 -preset ultrafast -tune zerolatency -tune fastdecode -threads 0 -r $FPS$ -g $GOP$ -keyint_min $GOP$ -sc_threshold 0 -x264opts no-mbtree:bframes=1 -b:v $BITRATE$k -pix_fmt yuv420p -f mpegts udp://$VIDEO_ADDRESS$:$VIDEO_PORT$?pkt_size=1316
+VIDEO_OUTPUT_PARAMS=-s $WIDTH$x$HEIGHT$ -c:v libx264 -preset ultrafast -tune zerolatency -tune fastdecode -profile main -level 4.0  -r $FPS$ -g $GOP$ -keyint_min $GOP$ -b:v $BITRATE$k -minrate:v <FUNCTION_trunc><EXPR>$BITRATE$ / 10</EXPR></FUNCTION_trunc>k  -maxrate:v <FUNCTION_trunc><EXPR>$BITRATE$ * 1.2</EXPR></FUNCTION_trunc>k -bufsize:v <FUNCTION_trunc><EXPR>$BITRATE$ * 1.2</EXPR></FUNCTION_trunc>k -pix_fmt yuv420p -f mpegts udp://$VIDEO_ADDRESS$:$VIDEO_PORT$?pkt_size=1316
+PARAMS=-v 0 -fflags +genpts+igndts -avoid_negative_ts 1 $GRABBER_PARAMS$ $AUDIO_INPUT_PARAMS$ $AUDIO_OUTPUT_PARAMS$ $VIDEO_OUTPUT_PARAMS$
+*ENDCODEC*
+////////////////////////////////////////////////////////////////////////////////
+
+////////////////////////////////////////////////////////////////////////////////
+*CODEC*
+ID=H264_srt
+DESCRIPTION=H264 codec - streaming on SRT server
+CODEC=H264 video
+CODEC_DESCRIPTION=H264
+AGENT=SRT Unicast/Sender
+TRANSMISSION=srt
+TRANSMISSION_DESCRIPTION=SRT server
+AUDIO_INPUT_PARAMS=-f dshow -i audio="$ADSHOW$"
+AUDIO_OUTPUT_PARAMS=-c:a aac -strict -2 -ac 2 -ab 128k
+VIDEO_OUTPUT_PARAMS=-s $WIDTH$x$HEIGHT$ -c:v libx264 -preset ultrafast -tune zerolatency -tune fastdecode -profile main -level 4.0  -r $FPS$ -g $GOP$ -keyint_min $GOP$ -b:v $BITRATE$k -minrate:v <FUNCTION_trunc><EXPR>$BITRATE$ / 10</EXPR></FUNCTION_trunc>k  -maxrate:v <FUNCTION_trunc><EXPR>$BITRATE$ * 1.2</EXPR></FUNCTION_trunc>k -bufsize:v <FUNCTION_trunc><EXPR>$BITRATE$ * 1.2</EXPR></FUNCTION_trunc>k -pix_fmt yuv420p -f mpegts srt://0.0.0.0:$VIDEO_PORT$?pkt_size=1316&mode=listener
+PARAMS=-v 0 -fflags +genpts+igndts -avoid_negative_ts 1 $GRABBER_PARAMS$ $AUDIO_INPUT_PARAMS$ $AUDIO_OUTPUT_PARAMS$ $VIDEO_OUTPUT_PARAMS$
+*ENDCODEC*
+////////////////////////////////////////////////////////////////////////////////
+
+
+////////////////////////////////////////////////////////////////////////////////
+*CODEC*
+ID=H264_qsv_udp
+DESCRIPTION=H264 codec (Intel Quick Sync Video Acceleration) - streaming on UDP Layer
+CODEC=H264 video
+CODEC_DESCRIPTION=H264 (Intel Quick Sync Video Acceleration)
+AGENT=UDP Multicast/Sender
+TRANSMISSION=udp
+TRANSMISSION_DESCRIPTION=UDP Layer
+AUDIO_INPUT_PARAMS=-f dshow -i audio="$ADSHOW$"
+AUDIO_OUTPUT_PARAMS=-c:a aac -strict -2 -ac 2 -ab 128k
+VIDEO_OUTPUT_PARAMS=-s $WIDTH$x$HEIGHT$ -c:v h264_qsv -init_hw_device qsv=hw:MFX_IMPL_hw -preset veryfast -profile:v main -level 4.0 -r $FPS$ -g $GOP$ -b:v $BITRATE$k -maxrate:v <FUNCTION_trunc><EXPR>$BITRATE$ * 1.2</EXPR></FUNCTION_trunc>k -bufsize:v <FUNCTION_trunc><EXPR>$BITRATE$ * 1.2</EXPR></FUNCTION_trunc>k -pix_fmt nv12 -f mpegts udp://$VIDEO_ADDRESS$:$VIDEO_PORT$
+PARAMS=-v 0 -fflags +genpts+igndts -avoid_negative_ts 1 $GRABBER_PARAMS$ $AUDIO_INPUT_PARAMS$ $AUDIO_OUTPUT_PARAMS$ $VIDEO_OUTPUT_PARAMS$
+*ENDCODEC*
+////////////////////////////////////////////////////////////////////////////////
+
+
+////////////////////////////////////////////////////////////////////////////////
+*CODEC*
+ID=H264_rtpu
+DESCRIPTION=H264 codec - RTP Unicast streaming
+CODEC=H264 video
+CODEC_DESCRIPTION=H264
+AGENT=RTP Unicast/Sender
+TRANSMISSION=rtpu
+TRANSMISSION_DESCRIPTION=RTP Unicast
+EXTERNAL_SDP=1
+VIDEO_OUTPUT_PARAMS=-an -s $WIDTH$x$HEIGHT$ -c:v libx264 -flags global_header -preset:v ultrafast -tune zerolatency -tune fastdecode -threads 0 -r $FPS$ -g $GOP$ -keyint_min $GOP$ -sc_threshold 0 -x264opts no-mbtree:bframes=1 -b:v $BITRATE$k -minrate:v <FUNCTION_trunc><EXPR>$BITRATE$ / 10</EXPR></FUNCTION_trunc>k  -maxrate:v <FUNCTION_trunc><EXPR>$BITRATE$ * 1.2</EXPR></FUNCTION_trunc>k -bufsize:v <FUNCTION_trunc><EXPR>$BITRATE$ * 1.2</EXPR></FUNCTION_trunc>k -pix_fmt yuv420p -f rtp rtp://$VIDEO_ADDRESS$:$VIDEO_PORT$
+PARAMS=-v 0 -sdp_file "$SDP_PATH$" -re -fflags +genpts+igndts -max_delay 1000 -avoid_negative_ts 1 $GRABBER_PARAMS$ $VIDEO_OUTPUT_PARAMS$ 
+*ENDCODEC*
+////////////////////////////////////////////////////////////////////////////////
+
+
+////////////////////////////////////////////////////////////////////////////////
+*CODEC*
+ID=H264_rtpm
+DESCRIPTION=H264 codec - RTP Multicast streaming
+CODEC=H264 video
+CODEC_DESCRIPTION=H264
+AGENT=RTP Multicast/Sender
+TRANSMISSION=rtpm
+TRANSMISSION_DESCRIPTION=RTP Multicast
+EXTERNAL_SDP=1
+VIDEO_OUTPUT_PARAMS=-an -s $WIDTH$x$HEIGHT$ -c:v libx264 -flags global_header -preset:v ultrafast -tune zerolatency -tune fastdecode -threads 0 -r $FPS$ -g $GOP$ -keyint_min $GOP$ -sc_threshold 0 -x264opts no-mbtree:bframes=1 -b:v $BITRATE$k -minrate:v <FUNCTION_trunc><EXPR>$BITRATE$ / 10</EXPR></FUNCTION_trunc>k  -maxrate:v <FUNCTION_trunc><EXPR>$BITRATE$ * 1.2</EXPR></FUNCTION_trunc>k -bufsize:v <FUNCTION_trunc><EXPR>$BITRATE$ * 1.2</EXPR></FUNCTION_trunc>k -pix_fmt yuv420p -f rtp rtp://$VIDEO_ADDRESS$:$VIDEO_PORT$
+PARAMS=-v 0 -sdp_file "$SDP_PATH$" -re -fflags +genpts+igndts -max_delay 1000 -avoid_negative_ts 1 $GRABBER_PARAMS$ $VIDEO_OUTPUT_PARAMS$ 
+*ENDCODEC*
+////////////////////////////////////////////////////////////////////////////////
+
+
+
+////////////////////////////////////////////////////////////////////////////////
+*CODEC*
+ID=Mpeg2_rtp
+DESCRIPTION=MPEG-2 codec - RTP Unicast streaming
+CODEC=MPEG-2 video
+CODEC_DESCRIPTION=MPEG2
+AGENT=RTP Unicast/Sender
+TRANSMISSION=rtpu
+TRANSMISSION_DESCRIPTION=RTP Unicast
+EXTERNAL_SDP=0
+VIDEO_OUTPUT_PARAMS=-an -threads 0 -c:v mpeg2video -flags cgop+ilme -sc_threshold 1000000000 -s $WIDTH$x$HEIGHT$ -r $FPS$ -b:v $BITRATE$k -minrate:v $BITRATE$k -minrate:v <FUNCTION_trunc><EXPR>$BITRATE$ / 10</EXPR></FUNCTION_trunc>k  -maxrate:v <FUNCTION_trunc><EXPR>$BITRATE$ * 1.2</EXPR></FUNCTION_trunc>k -bufsize:v <FUNCTION_trunc><EXPR>$BITRATE$ * 1.2</EXPR></FUNCTION_trunc>k -pix_fmt yuv420p -f rtp rtp://$VIDEO_ADDRESS$:$VIDEO_PORT$
+PARAMS=-v 0 -re -fflags +genpts+igndts -rtbufsize 120M $GRABBER_PARAMS$ $VIDEO_OUTPUT_PARAMS$
+
+*SDP_PARAMS*
+v=0
+o=- 0 0 IN IP4 127.0.0.1
+s=No Name
+t=0 0
+a=tool:libavformat 55.8.102
+$VIDEO_SDP$
+*ENDSDP_PARAMS*
+
+
+*SDP_VIDEO_PARAMS*
+m=video $VIDEO_PORT$ RTP/AVP 32
+c=IN IP4 $VIDEO_ADDRESS$
+b=AS:$BITRATE$
+a=rtpmap:32 MPV/90000
+*ENDSDP_VIDEO_PARAMS*
+
+*ENDCODEC*
+////////////////////////////////////////////////////////////////////////////////
+
+////////////////////////////////////////////////////////////////////////////////
+*CODEC*
+ID=Mpeg2_udp
+DESCRIPTION=MPEG-2 codec - streaming on UDP Layer
+CODEC=MPEG-2 video
+CODEC_DESCRIPTION=MPEG-2
+AGENT=UDP Multicast/Sender
+TRANSMISSION=udp
+TRANSMISSION_DESCRIPTION=UDP Layer
+VIDEO_OUTPUT_PARAMS=-an -threads 0 -c:v mpeg2video -flags cgop+ilme -sc_threshold 1000000000 -s $WIDTH$x$HEIGHT$ -r $FPS$ -b:v $BITRATE$k -minrate:v $BITRATE$k -minrate:v <FUNCTION_trunc><EXPR>$BITRATE$ / 10</EXPR></FUNCTION_trunc>k  -maxrate:v <FUNCTION_trunc><EXPR>$BITRATE$ * 1.2</EXPR></FUNCTION_trunc>k -bufsize:v <FUNCTION_trunc><EXPR>$BITRATE$ * 1.2</EXPR></FUNCTION_trunc>k -pix_fmt yuv420p -f mpegts udp://$VIDEO_ADDRESS$:$VIDEO_PORT$?pkt_size=1316
+PARAMS=-v 0 -re -fflags +genpts+igndts -rtbufsize 120M $GRABBER_PARAMS$ $VIDEO_OUTPUT_PARAMS$
+*ENDCODEC*
+////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+*ENDTEMPLATE*
+////////////

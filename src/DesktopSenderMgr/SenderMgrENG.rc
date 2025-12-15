@@ -1,0 +1,374 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+#include "VersionNo.h"
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// Italiano (Italia) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ITA)
+#ifdef _WIN32
+LANGUAGE LANG_ITALIAN, SUBLANG_ITALIAN
+#pragma code_page(1252)
+#endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+// Icon with lowest ID value placed first to ensure application icon
+// remains consistent on all systems.
+IDR_MAINFRAME           ICON                    "res\\SenderMgr.ico"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_ABOUTBOX DIALOGEX 0, 0, 170, 62
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "About Desktop Sender"
+FONT 8, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    ICON            IDR_MAINFRAME,IDC_STATIC,14,14,21,20
+    LTEXT           "Desktop Sender, versione 1.0",IDC_STATIC,42,14,114,8,SS_NOPREFIX
+    LTEXT           "Copyright (C) 2015",IDC_STATIC,42,26,114,8
+    DEFPUSHBUTTON   "OK",IDOK,113,41,50,14,WS_GROUP
+END
+
+IDD_SENDERMGR_DIALOG DIALOGEX 0, 0, 505, 241
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_MINIMIZEBOX | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME
+EXSTYLE WS_EX_APPWINDOW
+CAPTION "Desktop Sender Node"
+FONT 8, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+END
+
+IDD_MESSAGE_BOX DIALOGEX 0, 0, 480, 154
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+FONT 20, "Microsoft Sans Serif", 400, 0, 0x0
+BEGIN
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION FILEVER
+ PRODUCTVERSION PRODUCTVER
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x4L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904e4"
+        BEGIN
+            VALUE "Comments", "Product designed and developed by Ing. Alessandro Paperini"
+            VALUE "CompanyName", "Crisma Security"
+            VALUE "FileDescription", "DesktopSenderMgr, Desktop Sender Node for Anywall Application"
+            VALUE "FileVersion", STRFILEVER
+            VALUE "InternalName", "DesktopSenderMgr"
+            VALUE "LegalCopyright", "Copyright (C) 2017"
+            VALUE "OriginalFilename", "DesktopSenderMgr.EXE"
+            VALUE "ProductName", "DesktopSenderMgr, Desktop Sender Node"
+            VALUE "ProductVersion", STRPRODUCTVER
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x809, 1252
+    END
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// HTML
+//
+
+IDR_HTML_SENDERMGR_DIALOG HTML						"SenderMgrENG.htm"
+IDR_HTML_SETTINGS_DIALOG HTML						"SettingsENG.htm"
+IDR_HTML_GRABBER_SETTINGS_DIALOG HTML				"GrabberSettingsENG.htm"
+IDR_HTML_LICENSE_DIALOG HTML						"LicenseENG.htm"
+IDR_HTML_ANYWALL_SETTINGS_DIALOG HTML				"AnywallSettings.htm"
+IDR_HTML_ADVANCED_SETTINGS_DIALOG HTML				"AdvancedSettingsENG.htm"
+IDR_HTML_CODEC_SETTINGS_DIALOG HTML					"CodecSettingsENG.htm"
+IDR_HTML_MANUAL_SETTINGS_DIALOG HTML				"ManualSettingsENG.htm"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO 
+BEGIN
+    IDD_ABOUTBOX, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 163
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 55
+    END
+
+    IDD_SENDERMGR_DIALOG, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 498
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 234
+    END
+
+    IDD_MESSAGE_BOX, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 473
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 147
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// PNG
+//
+
+IDB_PNG_CIRCLE_GREEN    PNG                     "res\\circle_green.png"
+IDB_PNG_CIRCLE_RED      PNG                     "res\\circle_red.png"
+IDB_PNG_POWEROFF        PNG                     "res\\poweroff.png"
+IDB_PNG_POWERON         PNG                     "res\\poweron.png"
+IDB_PNG_TRANSMIT_OFF    PNG                     "res\\transmit_off.png"
+IDB_PNG_SETTINGS        PNG                     "res\\settings.png"
+IDB_PNG_EXIT            PNG                     "res\\exit.png"
+IDB_PNG_BACK            PNG                     "res\\back.png"
+IDB_PNG_OK              PNG                     "res\\ok.png"
+IDB_PNG_GRABBER         PNG                     "res\\grabber.png"
+IDB_PNG_LICENSE         PNG                     "res\\license.png"
+IDB_PNG_ANYWALL         PNG                     "res\\anywall.png"
+IDB_PNG_UPDATE          PNG                     "res\\update.png"
+IDB_PNG_NOTIFY          PNG                     "res\\notify.png"
+IDB_PNG_POWERDISABLED   PNG                     "res\\powerdisabled.png"
+IDB_PNG_CODEC		    PNG                     "res\\codec.png"
+IDB_PNG_MANUAL		    PNG                     "res\\manual.png"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// GIF
+//
+
+IDB_GIF_TRANSMIT        GIF                     "res\\transmit.gif"
+IDB_GIF_WARNING         GIF                     "res\\warning.gif"
+IDB_GIF_WARN	        GIF                     "res\\warn.gif"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// BMP
+//
+
+IDB_BMP_WINDOWSEARCH    BMP                     "res\\windowSearch.bmp"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// JS
+//
+
+IDR_JS_UTIL             JS                      "res\\js\\util.js"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// CSS
+//
+
+IDR_CSS_STYLE           CSS                     "res\\css\\style.css"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE 
+BEGIN
+    IDS_ABOUTBOX            "&About Desktop Sender..."
+END
+
+STRINGTABLE 
+BEGIN
+    IDS_MESSAGEBOX_OK       "&Ok"
+    IDS_MESSAGEBOX_CANCEL   "&Cancel"
+    IDS_MESSAGEBOX_ABORT    "&Abort"
+    IDS_MESSAGEBOX_RETRY    "&Retry"
+    IDS_MESSAGEBOX_IGNORE   "&Ignore"
+    IDS_MESSAGEBOX_IGNOREALL "Ignore &all"
+    IDS_MESSAGEBOX_YES      "&Yes"
+END
+
+STRINGTABLE 
+BEGIN
+    IDS_MESSAGEBOX_YES_TO_ALL "Yes to &all"
+    IDS_MESSAGEBOX_NO       "&No"
+    IDS_MESSAGEBOX_NO_TO_ALL "No to a&ll"
+    IDS_MESSAGEBOX_CONTINUE "&Continue"
+    IDS_MESSAGEBOX_SKIP     "&Skip"
+    IDS_MESSAGEBOX_SKIPALL  "Skip &all"
+    IDS_MESSAGEBOX_HELP     "&Help"
+    IDS_MESSAGEBOX_DONT_DISPLAY_AGAIN "Don't display this &message again."
+    IDS_MESSAGEBOX_DONT_ASK_AGAIN "Don't ask this &question again."
+    IDS_MESSAGEBOX_CHANGE   "&Change"
+END
+
+STRINGTABLE 
+BEGIN
+    IDS_ERROR_MESSAGE_MISSING 
+                            "Please insert a message to be displayed in the message box."
+    IDS_RESULT_MESSAGE      "Your message box was displayed successfully or, if the result was stored in the registry, returned the former result, because the user decided, not to display the dialog again.\n\nThe result of the message box was: %1."
+    IDS_RESULT_RESET        "The message boxes have been reset. Those one with checkboxes will be displayed again, even if the user selected the ""Don't display/ask again"" checkbox."
+END
+
+STRINGTABLE 
+BEGIN
+    IDS_LANGUAGE             "Language"
+    IDS_SELECT             "Select.."
+    IDS_RESTART             "Please restart %1."
+    IDS_WAIT	            "Please wait.."
+    IDS_LICENSED_WITH_EVALUATION	            "Product registered with evaluation period. Expiry date: "
+    IDS_LICENSED_NO_EVALUATION	            "Product registered correctly. Expiry date: "
+    IDS_NOTLICENSED_APPLICATION	            "Invalid activation code. Released for other application"
+    IDS_NOTLICENSED_HARDWARE	            "Invalid activation code. Released for another computer"
+    IDS_NOTLICENSED_EXPIRED	            "Evaluation period ended. Expiry date: "
+    IDS_NOTLICENSED_CODE	            "Invalid activation code."
+    IDS_NOTLICENSED_SOFTWARE	        "Invalid activation code. Released for another instance"
+    IDS_LICENSED_PRE_EXPIRE	            "The evaluation period is about to end. Expiry date: "
+END
+
+STRINGTABLE 
+BEGIN
+    IDS_MSGTITLE_EXIT      "Exit the application"
+    IDS_MSGTITLE_ANYWALL_SEND      "Send desktop to Anywall"
+    IDS_MSGTITLE_ANYWALL_NOTIFY      "Sending notification to Anywall"
+    IDS_MSGTITLE_SETTINGS      "Desktop Sender settings"
+    IDS_MSGTITLE_START      "Start Desktop Sender"
+    IDS_MSGTITLE_LICENSE      "Product registration"
+END
+
+STRINGTABLE 
+BEGIN
+    IDS_MSGTXT_EXIT      "Exit the application?\r\nPress <Ok> to confirm."
+    IDS_MSGTXT_ANYWALL_SEND_NOT_VALID      "Unable to send images to Anywall:\r\nproduct not active.\r\n\r\nIt is necessary to acquire an activation code and proceed with registration."
+    IDS_MSGTXT_ANYWALL_SEND_NOT_VERIFIED      "Unable to send images to Anywall:\n%1\n\nIt is necessary to acquire an activation code and proceed with registration."
+    IDS_MSGTXT_ANYWALL_SEND_NOT_CONFIGURED      "Unable to send images to Anywall.\n\nAnywall server not configured."
+    IDS_MSGTXT_ANYWALL_NOTIFY_NOT_VALID      "Unable to send a notification to Anywall:\r\n\r\nproduct not active.\n\nIt is necessary to acquire an activation code and proceed with registration."
+    IDS_MSGTXT_ANYWALL_NOTIFY_NOT_VERIFIED      "Unable to send a notification to Anywall:\n%1\n\nIt is necessary to acquire an activation code and proceed with registration."
+    IDS_MSGTXT_ANYWALL_NOTIFY_NOT_CONFIGURED      "Unable to send a notification to Anywall.\r\n\r\nAnywall server not configured."
+    IDS_MSGTXT_ANYWALL_NOTIFY_FAILED      "Sending notification to Anywall failed.\r\n\r\nCheck the configuration and status of the services."
+    IDS_MSGTXT_ANYWALL_NOTIFY_OK      "Notification sent correctly."
+    IDS_MSGTXT_SETTING_ERRORS      "Some errors occurred:\r\n\r\n"
+    IDS_MSGTXT_START_ANYWALL_NOT_VALID      "Unable to start the Desktop Sender:\r\nproduct not active.\r\n\r\nIt is necessary to acquire an activation code and proceed with registration."
+    IDS_MSGTXT_START_ANYWALL_NOT_VERIFIED      "Unable to start the Desktop Sender:\n%1\n\nIt is necessary to acquire an activation code and proceed with registration."
+    IDS_MSGTXT_LICENSE_ALERT      "Update the activation code?\r\nThe entry of an incorrect activation code can compromise the operation.\r\nPress <Ok> to confirm."
+    IDS_MSGTXT_SAVEPARAM_FAILED      "failed to save parameter [%1]\n"
+    IDS_MSGTXT_MODIFY_OK      "Modification performed correctly."
+    IDS_MSGTXT_LICENSE_OK      "Product registered correctly.\r\n\r\n"
+    IDS_MSGTXT_START_CONFIG_NOT_VALID      "Unable to start the Desktop Sender:\ncheck the configuration and status of the services."
+END
+
+STRINGTABLE 
+BEGIN
+    AFX_IDS_APP_TITLE       "Desktop Sender"
+    AFX_IDS_IDLEMESSAGE     "Ready"
+END
+
+#endif    // Italiano (Italia) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+/////////////////////////////////////////////////////////////////////////////
+// Inglese (Regno Unito) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENG)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_UK
+#pragma code_page(1252)
+#endif //_WIN32
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "#define _AFX_NO_SPLITTER_RESOURCES\r\n"
+    "#define _AFX_NO_OLE_RESOURCES\r\n"
+    "#define _AFX_NO_TRACKER_RESOURCES\r\n"
+    "#define _AFX_NO_PROPERTY_RESOURCES\r\n"
+    "\r\n"
+    "#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ITA)\r\n"
+    "LANGUAGE 16, 1\r\n"
+    "#pragma code_page(1252)\r\n"
+    "#include ""res\\SenderMgr.rc2""  // non-Microsoft Visual C++ edited resources\r\n"
+    "#include ""afxres.rc""         // Standard components\r\n"
+    "#endif\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+#endif    // Inglese (Regno Unito) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+#define _AFX_NO_SPLITTER_RESOURCES
+#define _AFX_NO_OLE_RESOURCES
+#define _AFX_NO_TRACKER_RESOURCES
+#define _AFX_NO_PROPERTY_RESOURCES
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ITA)
+LANGUAGE 16, 1
+#pragma code_page(1252)
+#include "res\SenderMgr.rc2"  // non-Microsoft Visual C++ edited resources
+#include "afxres.rc"         // Standard components
+#endif
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

@@ -1,0 +1,4 @@
+Questa sezione e' per creare pacchetti d'installazione detti "CORE".
+Il setup ospitato DEVE installare tutto, non solo la parte core, quindi deve essere del tipo "quad2_setup-x.x.x.exe"
+Il file VERSION deve contenere la versione del core.
+Lo zip deve essere del tipo "quad2core-inst-x.x.x.zip"

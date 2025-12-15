@@ -1,0 +1,186 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+<link type="text/css" rel="stylesheet" href="res:/CSS/#141" />
+<SCRIPT src="res:/JS/#140" type=text/javascript></SCRIPT>
+<script type="text/javascript">
+    function pageAbort() {
+        //       eventFire(document.getElementById("ButtonAbort"), "click");
+        try {
+            alert('pageAbort');
+            window.external.pageAbort();
+        } catch (e) { alert('error on pageAbort: ' + e); }
+    }
+
+    function eventFire(el, etype) {
+        if (el.fireEvent) {
+            el.fireEvent('on' + etype);
+        } else {
+            var evObj = document.createEvent('Events');
+            evObj.initEvent(etype, true, false);
+            el.dispatchEvent(evObj);
+        }
+    }
+    function statusActive() {
+        document.getElementById('div_active').style.display = 'block';
+        document.getElementById('div_inactive').style.display = 'none';
+        document.getElementById('div_malfunction').style.display = 'none';
+        return;
+    }
+    function statusMalfunction() {
+        document.getElementById('div_active').style.display = 'none';
+        document.getElementById('div_inactive').style.display = 'none';
+        document.getElementById('div_malfunction').style.display = 'block';
+        return;
+    }
+    function statusInactive(start_enabled, anywall_enabled) {
+        document.getElementById('div_active').style.display = 'none';
+        document.getElementById('div_inactive').style.display = 'block';
+        document.getElementById('div_malfunction').style.display = 'none';
+        if (start_enabled == '1') {
+            document.getElementById('ButtonStart').src = 'res:/PNG/#132';
+            document.getElementById('ButtonStart').style.cursor = 'pointer';
+        } else {
+            document.getElementById('ButtonStart').src = 'res:/PNG/#153';
+            document.getElementById('ButtonStart').style.cursor = 'not-allowed';
+        }
+        if (anywall_enabled == '1') {
+            document.getElementById('ButtonAnywall').style.cursor = 'pointer';
+        } else {
+            document.getElementById('ButtonAnywall').style.cursor = 'not-allowed';
+        }
+        return;
+    }
+    function init(status, start_enabled, warn_msg) {
+        if (status == 'active') {
+            document.getElementById('div_active').style.display = 'block';
+            document.getElementById('div_inactive').style.display = 'none';
+            document.getElementById('div_malfunction').style.display = 'none';
+        } else if (status == 'inactive') {
+            document.getElementById('div_active').style.display = 'none';
+            document.getElementById('div_inactive').style.display = 'block';
+            document.getElementById('div_malfunction').style.display = 'none';
+        } else if (status == 'malfunction') {
+            document.getElementById('div_active').style.display = 'none';
+            document.getElementById('div_inactive').style.display = 'none';
+            document.getElementById('div_malfunction').style.display = 'block';
+        }
+        if (start_enabled == '1') {
+            document.getElementById('ButtonStart').src = 'res:/PNG/#132';
+            document.getElementById('ButtonStart').style.cursor = 'pointer';
+            document.getElementById('ButtonAnywall').style.cursor = 'pointer';
+        } else {
+            document.getElementById('ButtonStart').src = 'res:/PNG/#153';
+            document.getElementById('ButtonStart').style.cursor = 'not-allowed';
+            document.getElementById('ButtonAnywall').style.cursor = 'not-allowed';
+        }
+        if (warn_msg == '') {
+            document.getElementById('div_warn').style.display = 'none';
+            document.getElementById('warn_msg').innerHTML = warn_msg;
+        }else{
+            document.getElementById('div_warn').style.display = 'block';
+            document.getElementById('warn_msg').innerHTML = warn_msg;
+        }       
+    }
+</script>
+</head>
+<body class='thebody' id="CSenderMgrDlg">
+
+<div id="div_active" style="background: transparent;position:relative;top:0;left:0;display:none;" > 
+    <table width="100%">
+        <tr>
+            <td colspan="4" align="center" valign="middle">
+                <h1 id="active_text"  style="color:#C3DAF9;" >Desktop Sender Active</h1>
+            </td> 
+        </tr>             
+        <tr>                   
+            <td width="10%">&nbsp;</td>
+            <td width="40%" align="center" valign="middle">
+                <img src="res:/GIF/#139" id="img2" alt="Desktop Sender Active" width="128px" height="100px"/>
+            </td>
+            <td width="40%" align="center" valign="middle">
+                <img src="res:/PNG/#131" id="ButtonStop" alt="Stop the Desktop Sender" style="cursor:pointer" width="100px" height="100px"/>
+            </td>
+            <td width="10%">&nbsp;</td>
+        </tr>
+    </table>
+</div>
+
+<div id="div_malfunction" style="background: transparent;position:relative;top:0;left:0;display:none;" > 
+    <table width="100%">
+        <tr>
+            <td colspan="4" align="center" valign="middle">
+                <h1 id="malfunction_text"  style="color:#C3DAF9;">Desktop Sender Malfunction</h1>
+            </td> 
+        </tr>  
+        <tr>
+            <td colspan="4" align="center" valign="middle" style="color:#C3DAF9;">The configuration must be checked</td> 
+        </tr>           
+        <tr>                   
+            <td width="10%">&nbsp;</td>
+            <td width="40%" align="center" valign="middle">
+                <img src="res:/GIF/#142" id="img1" alt="Desktop Sender Malfunction" width="128px" height="100px"/>
+            </td>
+            <td width="40%" align="center" valign="middle">
+                <img src="res:/PNG/#131" id="ButtonStop1" alt="Stop the Desktop Sender" style="cursor:pointer" width="100px" height="100px"/>
+            </td>
+            <td width="10%">&nbsp;</td>
+        </tr>
+    </table>
+</div>
+
+<div id="div_inactive" style="background: transparent;position:relative;top:0;left:0;display:block;" >
+    <table width="100%" border="0">
+        <tr>
+            <td colspan="4" align="center" valign="middle">
+                <h1 id="not_active_text" style="color:#888888;">Desktop Sender Inactive</h1>
+            </td>
+        </tr>    
+        <tr>
+            <td width="10%">&nbsp;</td>
+            <!--td width="40%" align="center" valign="middle">
+                <img src="res:/PNG/#133" id="img3" alt="Desktop Sender Inactive" width="128px" height="100px" valign="middle"/>
+            </td-->
+             <td width="40%" align="center" valign="middle">
+                <img src="res:/PNG/#145" id="ButtonAnywall" alt="Send Desktop to Anywall" style="cursor:pointer" width="100px" height="100px"/>
+            </td>            
+            <td width="40%" align="center" valign="middle">
+                <img src="res:/PNG/#132" id="ButtonStart" alt="Start the Desktop Sender" style="cursor:pointer" width="100px" height="100px"/>              
+            </td>
+
+            <td width="10%">&nbsp;</td>
+            
+            
+        </tr>
+    </table>
+</div>
+
+<div id="div1" style="background: transparent;position:relative;top:0;left:0;z-index:998;display:block;" >
+    
+    <table width="100%">
+        <tr>
+            <td align="left" valign="middle" width="20%">
+                <img src="res:/PNG/#134" id="ButtonSettings" alt="Settings" style="cursor:pointer;" width="32px" height="32px"/>            
+            </td>
+          <td align="center" valign="middle" width="80%">
+            <div id="div_warn" style="display:none;">
+              <table>
+                <tr>
+                  <td>
+                    <img src="res:/GIF/#166" width="16px" height="16px"/>
+                  </td>
+                  <td id="warn_msg"></td>
+                </tr>
+              </table>
+            </div>
+          </td>
+            <td align="right" valign="middle">
+                <img src="res:/PNG/#135" id="ButtonOK" alt="Quit" style="cursor:pointer" width="48px" height="48px"/>
+            </td>
+        </tr>
+    </table>
+</div>
+
+
+</body>
+</html>

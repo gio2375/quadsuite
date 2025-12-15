@@ -1,0 +1,32 @@
+2.7.a - versione di quad2 2.0.7.0 con installer che killa tutto e fa ripartire
+2.8.a - quad 2.0.8.0 con exit e installer corretto
+2.9.a - quad 2.0.9.0 con redirect su null per stdout e stderr
+2.10.a - quad 2.0.10.0 con mp4cs e mp1 unicast tramite tunneler e redirect accettato per usare bsb
+	               con force_update da web
+	 quad2_start sostituisce start.bat in esecuzione automatica
+2.10.b - corretto installer.bat
+2.11.a - corretto bug unicast/multicast e check update da web
+2.11.b - aggiunta la exit in uscita all'installer.bat
+2.11.c - aggiunta exit uscita quad2_start.bat
+2.11.d - run minimized all'avvio
+2.12.a - versione ok per uso con update version
+2.12.b - per test
+2.13.a - versione con my_browser
+2.13.b - corretti bug my_browser
+2.13.c - aggiunto supporto POSTDATA al QUadManager, aggiunti installer di flash 10 e svg 3.0 silenti
+2.13.d - corretti bug post data
+2.13.e - aggiunto modifiche in unitinfo e cambio url al volo
+2.13.f - corretto bug my_browser postdata, e bug crash iexplorer7 al cambio url
+2.14.a - release ufficiale di my_browser funzionante
+
+3.0.1 - release ufficiale di Autostrade Tecnologie con MBrowser e ShowWindowTaskBar
+3.0.2 - release per unificare l'installazione di quad2 e version_updater
+3.1.0 - mviewer con label policy e gestione delle stesse da http
+3.1.1 - mviewer con cornice
+3.1.2 - mviewer con label colorate (testo=207,214,222 ombra=10,36,53 bg=20,70,103 font=3)
+3.2.0 - mviewer con label scalabili (font=-1)
+3.2.1 - mviewer con font TrueType e codifica corretta delle label su xml e url
+3.2.2 - mviewer con riferimenti al registry separati dall'ocx
+
+3.3.0 - core 0.0.1 - introdotto xviewer: player H264 con SDL e VLC
+3.3.1 - core 0.0.1 - xviewer con webroot e php, encode postdata in mbrowser, encode label in mviewer e xviewer

@@ -1,0 +1,4 @@
+Questa sezione e' per creare pacchetti d'installazione detti "DOWNLOADER".
+Il setup ospitato verifica la versione presente e sulla base di questa effettua il download del setup completo o di update.
+Il file VERSION deve contenere la versione attuale.
+Lo zip deve essere del tipo "quad2-inst-x.x.x.zip"

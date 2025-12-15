@@ -1,0 +1,54 @@
+*TEMPLATE*
+NAME=Sample
+
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//		la mancanza del tag abilita i seguenti valori di default
+//*CODEC*				(vuoto)
+//ID					(vuoto)
+//AUDIO_INPUT_PARAMS	(vuoto)
+//AUDIO_OUTPUT_PARAMS	-an
+//VIDEO_INPUT_PARAMS	-f dshow -framerate $FPS$ -i video="$VDSHOW$"
+//VIDEO_OUTPUT_PARAMS	-threads 0 -c:v libx264 -preset:v ultrafast -tune zerolatency -tune fastdecode -b:v $BITRATE$k -g $GOP$ -pix_fmt yuv420p $VIDEO_OUTPUT$
+//PARAMS				-v 0 $AUDIO_INPUT_PARAMS$ $VIDEO_INPUT_PARAMS$ $AUDIO_OUTPUT_PARAMS$ $VIDEO_OUTPUT_PARAMS$
+//
+//		variabili
+//$VDSHOW$					video directshow source
+//$VIDEO_OUTPUT$			video output destination
+//$FPS$						framerate
+//$WIDTH$					larghezza del frame
+//$HEIGHT$					altezza del frame
+//$BITRATE$					birate in kbps
+//$GOP$						group of pictures
+//$ADSHOW$					audio directshow source
+//$AUDIO_OUTPUT$			audio output destination
+//$AUDIO_INPUT_PARAMS$		parametri audio di ingresso 
+//$VIDEO_INPUT_PARAMS$		parametri video di ingresso
+//$AUDIO_OUTPUT_PARAMS$ 	parametri audio di uscita
+//$VIDEO_OUTPUT_PARAMS$		parametri video di uscita
+//				pre-processore
+//{noLF}			non inserisce il line-feed (\n) alla fine
+//{CRLF}			inserisce \r\n alla fine
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+////////////////////////////////////////////////////////////////////////////////
+*CODEC*
+ID=H264_rtp
+AUDIO_INPUT_PARAMS=-f dshow -i audio="SA7160 PCI, Analog WaveIn (#01)"
+AUDIO_OUTPUT_PARAMS=-vn -c:a aac -strict -2 -ac 2 -ab 64k $AUDIO_OUTPUT$
+VIDEO_INPUT_PARAMS=-f dshow -i video="SA7160 PCI, Analog Capture (#01)"
+VIDEO_OUTPUT_PARAMS=-an -s 1280x720 -c:v libx264 -preset:v veryfast -threads 0 -r 25 -g 50 -keyint_min 50 -sc_threshold 0 -x264opts no-mbtree:bframes=1 -pass 1 -b:v 3M -minrate:v 3M -maxrate:v 3M -bufsize:v 3M -pix_fmt yuv420p $VIDEO_OUTPUT$
+PARAMS=-v 0 -fflags +genpts+igndts -rtbufsize 120M $AUDIO_INPUT_PARAMS$ $AUDIO_OUTPUT_PARAMS$ $VIDEO_INPUT_PARAMS$ $VIDEO_OUTPUT_PARAMS$
+
+
+*ENDCODEC*
+////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+
+*ENDTEMPLATE*
+////////////

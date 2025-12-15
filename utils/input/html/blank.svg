@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg onload="(window.parent || window).jQuery.svg._registerSVG();" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" height="100%" width="100%">
+		<script type="text/ecmascript"><![CDATA[
+				if(svgDoc==null)
+					svgDoc = document;
+		]]></script>
+</svg>

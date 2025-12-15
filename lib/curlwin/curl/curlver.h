@@ -1,0 +1,18 @@
+#ifndef __CURL_CURLVER_H
+#define __CURL_CURLVER_H
+
+
+
+
+
+#define LIBCURL_VERSION "7.13.1"
+
+
+#define LIBCURL_VERSION_NUM 0x070d01
+
+
+#define LIBCURL_VERSION_MAJOR 7
+#define LIBCURL_VERSION_MINOR 13
+#define LIBCURL_VERSION_PATCH 1
+
+#endif 

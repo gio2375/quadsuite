@@ -1,0 +1,255 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+<link type="text/css" rel="stylesheet" href="res:/CSS/#141" />
+<SCRIPT src="res:/JS/#140" type=text/javascript></SCRIPT>
+<script type="text/javascript">
+    function addAdvancedInfo(notifyUrl, sendstreamUrl, sendstreamMethod, software_update_url, sendstream_user) {
+        try {
+            document.getElementById('notify_url').value = notifyUrl;
+            document.getElementById('sendstream_url').value = sendstreamUrl;
+            document.getElementById('sendstream_method').value = sendstreamMethod;
+            document.getElementById('software_update_url').value = software_update_url;
+            document.getElementById('sendstream_user').value = sendstream_user;
+            if ((sendstream_user == null) || (sendstream_user == '')) {
+                document.getElementById('div_user').style.display = 'none';
+            } else {
+                document.getElementById('div_user').style.display = 'block';
+            }
+
+        } catch (e) { alert(e); }
+    }
+
+    function saveAnywallStreaming() {
+        var sendstream_default, sendstream_url, sendstream_method;
+        try {
+            sendstream_url = document.getElementById('sendstream_url').value;
+            sendstream_method = document.getElementById('sendstream_method').value;
+            if (document.getElementById('userEnabled').checked == false)
+                sendstream_default = "0";
+            else
+                sendstream_default = "1";
+
+            window.external.salvaConfigurazioneAnywallStreaming(sendstream_url, sendstream_method, sendstream_default);
+        } catch (e) { alert(e); }
+    }
+
+    function saveAnywallNotify() {
+        var notify_url, sendstream_url;
+        try {
+            notify_url = document.getElementById('notify_url').value;
+
+            window.external.salvaConfigurazioneAnywallNotify(notify_url);
+        } catch (e) { alert(e); }
+    }
+
+    function saveSoftwareUpdate() {
+        var software_update_url;
+        try {
+            software_update_url = document.getElementById('software_update_url').value;
+            if (software_update_url == '') {
+                return;
+            }
+            window.external.salvaConfigurazioneSoftwareUpdate(software_update_url);
+        } catch (e) { alert(e); }
+    }    
+
+    function cercaAggiornamenti() {
+         try {
+             window.external.cercaAggiornamenti();
+        } catch (e) { alert(e); }
+    }
+
+    function inviaNotificaAnywall() {
+        try {
+            window.external.inviaNotificaAnywall();
+        } catch (e) { alert(e); }
+    }
+    
+    
+    function filterMappaKeys(e) {
+        var evtobj = window.event ? event : e;
+        var keyCode = evtobj.keyCode;
+        return ((keyCode == 45) || //-
+					(keyCode == 95) || //_
+					(keyCode >= 48 && keyCode <= 57) || //0-9
+					(keyCode >= 65 && keyCode <= 90) || //A-Z
+					(keyCode >= 97 && keyCode <= 122)  //a-z
+					);
+    }
+
+    function filterLabelKeys(e) {
+        var evtobj = window.event ? event : e;
+        var keyCode = evtobj.keyCode;
+        //		alert(keyCode);
+        return ((keyCode == 32) || //space
+					(keyCode == 33) || //!
+					(keyCode == 35) || //#
+					(keyCode == 36) || //$
+					(keyCode >= 39 && keyCode <= 47) || //'()*+,-./
+					(keyCode >= 48 && keyCode <= 57) || //0-9
+					(keyCode == 58) || //:
+					(keyCode == 59) || //;
+					(keyCode == 61) || //=
+					(keyCode == 63) || //?
+					(keyCode >= 65 && keyCode <= 90) || //A-Z
+					(keyCode == 91) || //[
+					(keyCode == 93) || //]
+					(keyCode == 95) || //_
+					(keyCode >= 97 && keyCode <= 122)  //a-z
+				);
+    }
+
+    function filterNumberKeys(e) {
+        var evtobj = window.event ? event : e;
+        var keyCode = evtobj.keyCode;
+        return (keyCode >= 48 && keyCode <= 57); //solo i numeri
+    }
+ 
+      
+</script>
+</head>
+<body class='thebody' id="AdvancedDialog">
+
+<div id="div_inactive" style="background: transparent;position:relative;top:0;left:0;z-index:998;display:block;" >
+    <table width="100%">
+        <tr>
+            <td colspan="1" align="center" valign="middle"><h2>Advanced Settings</h2></td>          
+       </tr> 
+    </table>	           
+	
+	<fieldset id="Fieldset3" style="margin:2px 2px 2px 2px;">
+		<legend>Anywall Manager</legend> 											  
+        <table width="100%" border="0">
+            <tr>
+                 <td align="center" valign="top" rowspan="4" width="20%">
+                    <img src="res:/PNG/#145" width="64px" height="64px"/>
+                </td>            
+                <td>
+	                <fieldset id="Fieldset1" style="margin:2px 2px 2px 2px;">
+		                <legend>Streaming</legend>
+                        <table width="100%" cellspacing="3"  cellpadding="3">
+                            <tr>  
+                                <td colspan="2" align="left" valign="bottom">Anywall Manager streaming URL</td>
+                                 <td colspan="1" align="center" valign="middle" rowspan="3">
+                                    <img src="res:/PNG/#137" id="Img1" onclick="saveAnywallStreaming();" alt="Save" style="cursor:pointer" width="48px" height="48px"/>
+                                </td>                                
+                           </tr>
+                            <tr>
+                                <td colspan="2" align="left" valign="top">
+                                    <input name="sendstream_url" id="sendstream_url" value="" size="90"/>                    
+                                </td>        
+                           </tr>
+                           <tr>
+                              <td colspan="1" valign="bottom">
+                                    <table>
+                                        <tr>
+                                            <td align="center" valign="bottom">Calling method</td>
+                                        </tr>
+                                        <tr>
+                                            <td align="center" valign="top">
+                                                <select name='sendstream_method' id='sendstream_method' style="width:100px;">
+                                                    <option value='GET' >GET</option>
+                                                    <option value='POST'>POST</option>
+                                                </select>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td> 
+                                <td colspan="1" valign="bottom">
+                                    <div id="div_user">
+                                    <table>
+                                        <tr>
+                                            <td align="center" valign="bottom">Use saved user as default</td>
+                                        </tr>
+                                        <tr>
+                                            <td align="center" valign="top">
+                                                <input type="checkbox" name="userEnabled" id="userEnabled" checked="checked" />
+                                                <input name="sendstream_user" id="sendstream_user" value="" size="15" readonly="readonly" /> 
+                                            </td>
+                                        </tr>
+                                    </table>
+                                    </div>
+                                </td>                                                                                      
+                           </tr>                            
+                        </table>		                
+		            </fieldset>                
+                </td>            
+
+                <td width="20%">&nbsp;</td>                      
+          </tr>         
+
+          <tr>
+                <td>          
+	                <fieldset id="Fieldset4" style="margin:2px 2px 2px 2px;">
+		                <legend>Notifications</legend>
+                        <table width="100%">
+                            <tr>            
+                              <td colspan="1" align="left" valign="bottom">Anywall Manager notification URL</td>
+                            <td colspan="1" align="center" valign="middle" rowspan="2">
+                                <img src="res:/PNG/#137" id="Img4" onclick="saveAnywallNotify();" alt="Save" style="cursor:pointer" width="48px" height="48px"/>
+                            </td>
+                            </tr>
+                            <tr>
+                                <td align="left" valign="top">
+                                    <input name="notify_url" id="notify_url" value="" size="90"/>                    
+                                </td>                               
+                           </tr>
+                            <tr>           
+                                <td colspan="1" align="right" >Send notification to Anywall Manager</td>            
+                                <td colspan="1" align="center" valign="middle">
+                                    <img src="res:/PNG/#147" id="Img3" onclick="inviaNotificaAnywall();" alt="Send notification to Anywall Manager" style="cursor:pointer" width="48px" height="48px"/>
+                                </td>                   
+                           </tr>        
+                        </table>
+                    </fieldset>
+                </td>
+          </tr>           
+                                                                                    
+        </table>
+	</fieldset>		
+
+	<fieldset id="Fieldset2" style="margin:2px 2px 2px 2px;">
+		<legend>Software Updates</legend>	 											  
+        <table width="100%">
+            <tr>
+                <td width="20%">&nbsp;</td>
+                <td colspan="1" align="left" valign="bottom" >Software updates URL</td>
+                <td colspan="1" align="left" rowspan="2" valign="middle">
+                    <img src="res:/PNG/#137" id="Img5" onclick="saveSoftwareUpdate();" alt="Save" style="cursor:pointer" width="48px" height="48px"/>
+                </td>
+                <td width="20%">&nbsp;</td>                               
+           </tr>        
+           <tr>
+                <td width="20%">&nbsp;</td>
+                <td align="left" valign="top">
+                    <input name="software_update_url" id="software_update_url" value="" size="90"/>                    
+                </td>
+                <td width="20%">&nbsp;</td>                               
+           </tr>         
+            <tr>
+                <td width="20%">&nbsp;</td>
+                <td colspan="1" align="right" >Search for software updates</td>            
+                <td colspan="1" align="left" valign="middle" >
+                    <img src="res:/PNG/#146" id="Img2" onclick="cercaAggiornamenti();" alt="Search for software updates" style="cursor:pointer" width="48px" height="48px"/>
+                </td> 
+                <td width="20%">&nbsp;</td>                                     
+           </tr>                                                               
+        </table>
+	</fieldset>	
+</div>
+
+<div id="div1" style="background: transparent;position:relative;top:0;left:0;z-index:998;display:block;" >
+    
+    <table width="100%">
+        <tr>
+            <td align="left" valign="middle">
+                <img src="res:/PNG/#136" id="ButtonSettings" alt="Back" style="cursor:pointer" width="48px" height="48px"/>
+            </td>
+
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>

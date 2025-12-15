@@ -1,0 +1,14 @@
+<!DOCTYPE svg PUBLIC '-//W3C//DTD SVG 20001102//EN' 'http://www.w3.org/TR/2000/CR-SVG-20001102/DTD/svg-20001102.dtd'>
+<svg id="theSvg" xmlns='http://www.w3.org/2000/svg' xmlns:xlink="http://www.w3.org/1999/xlink"  
+	 style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality"
+	 zoomAndPan="disable"
+	 preserveAspectRatio="none"
+	 width="100%" height="100%">
+		<image id="TheMap0" x="0%" y="0%"  width="100%" height="100%"  xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="./img/viewer.jpg" preserveAspectRatio="none"/>    
+		<image id="TheMap1" x="0%" y="0%"  width="100%" height="100%"  xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="./img/viewer.jpg" preserveAspectRatio="none" visibility="hidden"/>  
+	<script type="text/ecmascript"><![CDATA[
+		if(svgDoc==null){
+			svgDoc = document;
+		}
+	]]></script>			
+</svg>

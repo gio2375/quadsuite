@@ -1,0 +1,411 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+<link type="text/css" rel="stylesheet" href="res:/CSS/#141" />
+<SCRIPT src="res:/JS/#140" type="text/javascript"></SCRIPT>
+<script type="text/javascript">
+    var mon_x = 0;
+    var mon_y = 0;
+    var mon_w = 640;
+    var mon_h = 480;
+    var min_w = 352;
+    var min_h = 288;
+    function addMonitorInfo(desc, width, height, start_x, start_y, selected) {
+        try {
+            var value = "" + width + "|" + height + "|" + start_x + "|" + start_y;
+            addOptionInSelect(document,
+                               document.getElementById('SelectMonitor'),
+                               value,
+//                               desc + "    [" + width + "x" + height + "]",
+                               desc,
+                               selected == 1);
+            if (selected == 1) {
+                mon_w = new Number(width);
+                mon_h = new Number(height);
+                mon_x = new Number(start_x);
+                mon_y = new Number(start_y);
+                document.getElementById('monTop').value = mon_y;
+                document.getElementById('monLeft').value = mon_x;
+                document.getElementById('monBottom').value = mon_y + mon_h;
+                document.getElementById('monRight').value = mon_x + mon_w;
+                document.getElementById('monWidth').value = mon_w;
+                document.getElementById('monHeight').value = mon_h;
+            }
+        } catch (e) { alert(e); }
+    }
+
+    function addDshowDeviceAudioInfo(friendlyName, description, selected) {
+        try {
+            addOptionInSelect(document,
+                               document.getElementById('SelectAudioDevices'),
+                               friendlyName,
+                               friendlyName,
+                               selected == 1);
+        } catch (e) { alert(e); }
+    }
+
+    function addGrabbingInfo(grabLeft, grabTop, grabW, grabH, maxFps, windowTitle) {
+        try {
+            document.getElementById('grabLeft').value = "" + grabLeft;
+            document.getElementById('grabTop').value = "" + grabTop;
+            document.getElementById('grabW').value = "" + grabW;
+            document.getElementById('grabH').value = "" + grabH;
+            document.getElementById('grabRight').value = new Number(grabLeft) + new Number(grabW);
+            document.getElementById('grabBottom').value = new Number(grabTop) + new Number(grabH);
+
+            if (maxFps == '-1') {
+                maxFps = '';
+            }
+            document.getElementById('maxFps').value = maxFps;
+            document.getElementById('windowTitle').value = windowTitle;
+
+            showGrabArea();
+        } catch (e) { alert(e); }
+    }
+    /*
+    function setMaxFps(maxFps) {
+    try {
+    if (maxFps == '-1') {
+    maxFps = '';
+    }
+    document.getElementById('maxFps').value = maxFps;
+    } catch (e) { alert(e); }
+    }        
+    */
+    function changeMonitor() {
+        var select_value;
+        try {
+            select_value = document.getElementById('SelectMonitor').value;
+            var sp = select_value.split('|');
+            if (sp.length == 4) {
+                mon_w = new Number(sp[0]);
+                mon_h = new Number(sp[1]);
+                mon_x = new Number(sp[2]);
+                mon_y = new Number(sp[3]);
+                document.getElementById('grabLeft').value = mon_x;
+                document.getElementById('grabTop').value = mon_y;
+                document.getElementById('grabW').value = mon_w;
+                document.getElementById('grabH').value = mon_h;
+                document.getElementById('grabRight').value = (mon_x + mon_w);
+                document.getElementById('grabBottom').value = (mon_y + mon_h);
+
+                document.getElementById('monTop').value = mon_y;
+                document.getElementById('monLeft').value = mon_x;
+                document.getElementById('monBottom').value = mon_y + mon_h;
+                document.getElementById('monRight').value = mon_x + mon_w;
+                document.getElementById('monWidth').value = mon_w;
+                document.getElementById('monHeight').value = mon_h;
+            }
+            showGrabArea();
+        } catch (e) { alert(e); }
+    }
+    
+    function validateArea() {
+        try {
+            var grabTop = new Number(document.getElementById('grabTop').value);
+            var grabLeft = new Number(document.getElementById('grabLeft').value);
+            var grabW = new Number(document.getElementById('grabW').value);
+            var grabH = new Number(document.getElementById('grabH').value);
+
+
+            if (grabW < min_w) {
+                alert("width can not be less than " + min_w);
+                document.getElementById('grabW').value = min_w;
+            } else if (grabH < min_h) {
+                alert("height can not be less than " + min_h);
+                document.getElementById('grabH').value = min_h;
+            }
+            document.getElementById('grabRight').value = (grabLeft + grabW);
+            document.getElementById('grabBottom').value = (grabTop + grabH);
+
+            showGrabArea();
+        } catch (e) { alert(e); }
+    }
+
+
+    function showGrabArea() {
+        try {
+            var ww = 200;
+            var hh = 150;
+            var grabTop = new Number(document.getElementById('grabTop').value);
+            var grabLeft = new Number(document.getElementById('grabLeft').value);
+            var grabW = new Number(document.getElementById('grabW').value);
+            var grabH = new Number(document.getElementById('grabH').value);
+            var monLeft = grabLeft - mon_x;
+            var monRight = (mon_x + mon_w) - (grabLeft + grabW);
+            var monTop = grabTop - mon_y;
+            var monBottom = (mon_y + mon_h) - (grabTop + grabH);
+            document.getElementById('div_grab').style.top = Math.floor(hh * (monTop / mon_h)) + "px";
+            document.getElementById('div_grab').style.left = Math.floor(ww * (monLeft / mon_w)) + "px";
+            document.getElementById('div_grab').style.height = Math.floor(hh * (mon_h - monTop - monBottom) / mon_h) + "px";
+            document.getElementById('div_grab').style.width = Math.floor(ww * (mon_w - monLeft - monRight) / mon_w) + "px";
+
+/*              
+            var monLeft = new Number(document.getElementById('monLeft').value);
+            var monRight = new Number(document.getElementById('monRight').value);
+            var monTop = new Number(document.getElementById('monTop').value);
+            var monBottom = new Number(document.getElementById('monBottom').value);
+            document.getElementById('div_grab').style.top = Math.floor(hh * (monTop / mon_h)) + "px";
+            document.getElementById('div_grab').style.left = Math.floor(ww * (monLeft / mon_w)) + "px";
+            document.getElementById('div_grab').style.height = Math.floor(hh * (mon_h - monTop - monBottom) / mon_h) + "px";
+            document.getElementById('div_grab').style.width = Math.floor(ww * (mon_w - monLeft - monRight) / mon_w) + "px";
+*/
+/*
+            document.getElementById('grabLeft').value = ""+(mon_x + monLeft - 0);
+            document.getElementById('grabTop').value = ""+(mon_y + monTop - 0);
+            document.getElementById('grabW').value = ""+(mon_w - monLeft - monRight);
+            document.getElementById('grabH').value = "" + (mon_h - monTop - monBottom); 
+*/
+        } catch (e) { alert(e); }
+    }      
+           
+
+
+    function saveGrabberSettings() {
+        var width, height, start_x, start_y, maxFps, windowTitle;
+        var AudioDshowFilter;
+        try {
+            windowTitle = document.getElementById('windowTitle').value;
+//            alert(windowTitle+"\n"+escape(windowTitle));
+            maxFps = document.getElementById('maxFps').value;
+            if (maxFps == '') {
+                maxFps = -1;
+            }
+/*
+            select_value = document.getElementById('SelectMonitor').value;            
+            if (select_value == '') {
+                width = -1; 
+                height = -1; 
+                start_x = -1; 
+                start_y = -1;
+            }else{
+			    var sp = select_value.split('|');
+			    if(sp.length == 4){
+                    width = sp[0]; 
+                    height = sp[1];
+                    start_x = sp[2]; 
+                    start_y = sp[3];				    
+			    }	            
+            }
+*/
+            width = document.getElementById('grabW').value;
+            height = document.getElementById('grabH').value;
+            start_x = document.getElementById('grabLeft').value;
+            start_y = document.getElementById('grabTop').value;
+            AudioDshowFilter = document.getElementById('SelectAudioDevices').value;
+
+//            window.external.salvaImpostazioniGrabber(width, height, start_x, start_y, maxFps, escape(windowTitle));
+            window.external.salvaImpostazioniGrabber(width, height, start_x, start_y, maxFps, windowTitle, AudioDshowFilter);
+        } catch (e) { alert(e); }
+    
+    }
+
+    function filterMappaKeys(e) {
+        var evtobj = window.event ? event : e;
+        var keyCode = evtobj.keyCode;
+        return ((keyCode == 45) || //-
+					(keyCode == 95) || //_
+					(keyCode >= 48 && keyCode <= 57) || //0-9
+					(keyCode >= 65 && keyCode <= 90) || //A-Z
+					(keyCode >= 97 && keyCode <= 122)  //a-z
+					);
+    }
+
+    function filterLabelKeys(e) {
+        var evtobj = window.event ? event : e;
+        var keyCode = evtobj.keyCode;
+        //		alert(keyCode);
+        return ((keyCode == 32) || //space
+					(keyCode == 33) || //!
+					(keyCode == 35) || //#
+					(keyCode == 36) || //$
+					(keyCode >= 39 && keyCode <= 47) || //'()*+,-./
+					(keyCode >= 48 && keyCode <= 57) || //0-9
+					(keyCode == 58) || //:
+					(keyCode == 59) || //;
+					(keyCode == 61) || //=
+					(keyCode == 63) || //?
+					(keyCode >= 65 && keyCode <= 90) || //A-Z
+					(keyCode == 91) || //[
+					(keyCode == 93) || //]
+					(keyCode == 95) || //_
+					(keyCode >= 97 && keyCode <= 122)  //a-z
+				);
+    }
+
+    function filterNegativeNumberKeys(e) {
+        var evtobj = window.event ? event : e;
+        var keyCode = evtobj.keyCode;
+        return ((keyCode == 45) || // -
+                (keyCode >= 48 && keyCode <= 57)); //solo i numeri e meno
+    }
+
+    function filterNumberKeys(e) {
+        var evtobj = window.event ? event : e;
+        var keyCode = evtobj.keyCode;
+        return (keyCode >= 48 && keyCode <= 57); //solo i numeri
+    }    
+
+    function windowSearchTitle() {
+        try {
+            window.external.startWindowSearch();
+        } catch (e) { alert(e); }    
+    }
+</script>
+</head>
+<body class='thebody' id="GrabberSettingsDialog">
+
+<div id="div_inactive" style="background: transparent;position:relative;top:0;left:0;z-index:998;display:block;" >
+	<fieldset style="margin:2px 2px 2px 2px;">
+		<legend>Monitor</legend> 											  
+        <table width="100%">         
+            <tr>          
+                <td align="center" valign="top">
+                    <select name='SelectMonitor' id='SelectMonitor' onchange="changeMonitor();" style="width:700px;">
+		                <!--option value='' selected>Principale (default)</option-->
+                    </select>
+                </td>
+                <td colspan="1" align="right" valign="top">Max FPS</td>
+                <td align="center" valign="top">
+                    <input id="maxFps" name="maxFps" value="" size="2" onkeypress="return filterNumberKeys(event);"/>
+                </td>              
+           </tr>
+         </table>
+    </fieldset>
+	         
+         <table width="100%" > 
+
+            <tr style="height:150px;">
+                <td>
+	                <fieldset style="margin:2px 2px 2px 2px;">
+		                <legend>Area</legend>       
+                        <table > 
+                            <tr>
+                                <td>top</td>
+                                <td><input id="grabTop" value="0" size="6" onkeypress="return filterNegativeNumberKeys(event);" onchange="validateArea();"/></td>
+                            </tr> 
+                            <tr>
+                                <td>left</td>
+                                <td><input id="grabLeft" value="0" size="6" onkeypress="return filterNegativeNumberKeys(event);" onchange="validateArea();"/></td>
+                            </tr>
+                            <tr>
+                                <td>bottom</td>
+                                <td><input id="grabBottom" value="0" size="6" readonly="readonly" disabled="disabled"/></td>
+                            </tr> 
+                            <tr>
+                                <td>right</td>
+                                <td><input id="grabRight" value="0" size="6" readonly="readonly" disabled="disabled"/></td>
+                            </tr>
+                            <tr>
+                                <td>width</td>
+                                <td><input id="grabW" value="0" size="6" onkeypress="return filterNegativeNumberKeys(event);" onchange="validateArea();"/></td>
+                            </tr>
+                            <tr>
+                                <td>height</td>
+                                <td><input id="grabH" value="0" size="6" onkeypress="return filterNegativeNumberKeys(event);" onchange="validateArea();"/></td>
+                            </tr>                                                                                   
+                        </table>		                          
+	                </fieldset>	                
+                </td> 
+                
+                <td align="left" valign="top" >
+                             <div style="background: transparent;position:relative;top:0;left:0;z-index:1;display:block;width:400px;height:300px;border: none;">
+                                  <div style="background: #22f;position:absolute;top:75px;left:100px;z-index:1;display:block;width:200px;height:150px;border: 1px solid #000;">
+                                   <div id="div_grab" style="background:#f22; position:absolute;top:0px;left:0px;width:200px;height:150px;z-index:200;display:block;border: 3px solid #000;" >
+                                   &nbsp;
+                                   </div> 
+                                </div>
+                             </div>                                         
+                </td>
+
+                <td>
+	                <fieldset style="margin:2px 2px 2px 2px;">
+		                <legend>Monitor</legend>       
+                        <table > 
+                            <tr>
+                                <td>top</td>
+                                <td>
+                                    <input id="monTop" name="monTop" value="" size="6" readonly="readonly" disabled="disabled"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>left</td>
+                                <td>
+                                     <input id="monLeft" name="monLeft" value="" size="6" readonly="readonly" disabled="disabled"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>bottom</td>
+                                <td>
+                                     <input id="monBottom" name="monBottom" value="" size="6" readonly="readonly" disabled="disabled"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>right</td>
+                                <td>
+                                     <input id="monRight" name="monRight" value="" size="6" readonly="readonly" disabled="disabled"/>
+                                </td>
+                            </tr> 
+                            <tr>
+                                <td>width</td>
+                                <td>
+                                     <input id="monWidth" name="monWidth" value="" size="6" readonly="readonly" disabled="disabled"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>height</td>
+                                <td>
+                                     <input id="monHeight" name="monHeight" value="" size="6" readonly="readonly" disabled="disabled"/>
+                                </td>
+                            </tr>                                                                                                                
+                        </table>		                          
+	                </fieldset>	                
+                </td>     
+            </tr>                                
+        </table>
+	
+	<fieldset style="margin:2px 2px 2px 2px;">
+		<legend>Window Grab</legend> 											  
+        <table width="0%">          
+            <tr>          
+                <td colspan="1" align="right" valign="top">Title</td>
+                <td align="left" valign="top">
+                    <input id="windowTitle" name="windowTitle" value="" style="width:300px;"/>
+                </td> 
+                <td align="center" valign="top">
+                    <img src="res:/BMP/#143" id="ButtonWindowSearch" alt="Search Window Title" onclick="windowSearchTitle();" style="cursor:pointer" width="32px" height="32px"/>
+                </td>                                
+           </tr>
+         </table>
+    </fieldset>	
+ 
+	<fieldset style="margin:2px 2px 2px 2px;">
+        <table width="0%">     
+            <tr>          
+                <td colspan="1" align="right" valign="bottom">Audio Device</td>
+                <td align="center" valign="top">
+                    <select name='SelectAudioDevices' id='SelectAudioDevices' style="width:460px;">
+		                <option value=''>Select..</option>
+                    </select>
+                </td>              
+           </tr>      
+         </table>
+    </fieldset>	
+</div>
+
+<div id="div1" style="background: transparent;position:relative;top:0;left:0;z-index:998;display:block;" >
+    
+    <table width="100%">
+        <tr>
+            <td align="left" valign="middle">
+                <img src="res:/PNG/#136" id="ButtonSettings" alt="Back" style="cursor:pointer" width="48px" height="48px"/>
+            </td>
+           <td align="right" valign="middle">
+                <img src="res:/PNG/#137" id="ButtonChangeGrabberSettings" onclick="saveGrabberSettings();" alt="Save" style="cursor:pointer" width="48px" height="48px"/>
+            </td>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>

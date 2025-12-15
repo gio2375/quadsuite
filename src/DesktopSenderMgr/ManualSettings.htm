@@ -1,0 +1,242 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+<link type="text/css" rel="stylesheet" href="res:/CSS/#141" />
+<SCRIPT src="res:/JS/#140" type=text/javascript></SCRIPT>
+<script type="text/javascript">
+
+  function initManualSettings(transmission, transmissionDescription, agent, destAddress, destPort, sdp,
+  codec, label,
+  ftpProtocol, ftpAddress, ftpDir, ftpUser, ftpPwd,
+  audioActive, destAudioPort) {
+  try {
+  document.getElementById('transmissionDescription').value = transmissionDescription;
+  //            document.getElementById('agent').value = agent;
+  document.getElementById('destAddress').value = destAddress;
+  document.getElementById('destPort').value = destPort;
+  document.getElementById('sdp').value = sdp;
+  document.getElementById('label').value = label;
+  document.getElementById('ftpProtocol').value = ftpProtocol;
+  document.getElementById('ftpAddress').value = ftpAddress;
+  document.getElementById('ftpDir').value = ftpDir;
+  document.getElementById('ftpUser').value = ftpUser;
+  document.getElementById('ftpPwd').value = ftpPwd;
+  document.getElementById('audioActive').value = audioActive;
+  document.getElementById('destAudioPort').value = destAudioPort;
+  if ((transmission == 'udp')||(transmission == 'srt')) {
+  document.getElementById('sdp').disabled = true;
+  document.getElementById('ftpProtocol').disabled = true;
+  document.getElementById('ftpAddress').disabled = true;
+  document.getElementById('ftpDir').disabled = true;
+  document.getElementById('ftpUser').disabled = true;
+  document.getElementById('ftpPwd').disabled = true;
+  document.getElementById('destAudioPort').disabled = true;
+  }
+  //            document.getElementById('destAudioPort').disabled = (document.getElementById('audioActive').value == '0');
+  } catch (e) { alert(e); }
+  }
+
+  function onChangeAudio() {
+  //        document.getElementById('destAudioPort').disabled = (document.getElementById('audioActive').value == '0');
+  }
+
+  function saveSettings() {
+  var tipo_trasmissione, agent, destAddress, destPort, sdp,
+  codec, label, ftpProtocol,
+  ftpAddress, ftpDir, ftpUser, ftpPwd,
+  audioActive, destAudioPort;
+  try {
+  destAddress = document.getElementById('destAddress').value;
+  /*
+  if (destAddress == '') {
+  alert("E' necessario inserire un indirizzo di destinazione");
+  return;
+  }
+  */
+  destPort = document.getElementById('destPort').value;
+  /*
+  if (destPort == '') {
+  alert("E' necessario inserire una porta di destinazione");
+  return;
+  }
+  */
+
+  label = document.getElementById('label').value;
+  sdp = document.getElementById('sdp').value;
+  ftpProtocol = document.getElementById('ftpProtocol').value;
+  ftpAddress = document.getElementById('ftpAddress').value;
+  ftpDir = document.getElementById('ftpDir').value;
+  ftpUser = document.getElementById('ftpUser').value;
+  ftpPwd = document.getElementById('ftpPwd').value;
+  audioActive = document.getElementById('audioActive').value;
+  destAudioPort = document.getElementById('destAudioPort').value;
+  if (document.getElementById('sdp').disabled == false) {
+  if (sdp == '') {
+  alert("E' necessario inserire il nome del file SDP");
+  return;
+  }
+  }
+
+  window.external.salvaImpostazioniManuali(destAddress, destPort, sdp,
+  label, ftpProtocol, ftpAddress,
+  ftpDir, ftpUser, ftpPwd,
+  audioActive, destAudioPort);
+  } catch (e) { alert(e); }
+  }
+
+  function filterMappaKeys(e) {
+  var evtobj = window.event ? event : e;
+  var keyCode = evtobj.keyCode;
+  return ((keyCode == 45) || //-
+  (keyCode == 95) || //_
+  (keyCode >= 48 && keyCode <= 57) || //0-9
+					(keyCode >= 65 && keyCode <= 90) || //A-Z
+					(keyCode >= 97 && keyCode <= 122)  //a-z
+					);
+    }
+
+    function filterLabelKeys(e) {
+        var evtobj = window.event ? event : e;
+        var keyCode = evtobj.keyCode;
+        //		alert(keyCode);
+        return ((keyCode == 32) || //space
+					(keyCode == 33) || //!
+					(keyCode == 35) || //#
+					(keyCode == 36) || //$
+					(keyCode >= 39 && keyCode <= 47) || //'()*+,-./
+					(keyCode >= 48 && keyCode <= 57) || //0-9
+					(keyCode == 58) || //:
+					(keyCode == 59) || //;
+					(keyCode == 61) || //=
+					(keyCode == 63) || //?
+					(keyCode >= 65 && keyCode <= 90) || //A-Z
+					(keyCode == 91) || //[
+					(keyCode == 93) || //]
+					(keyCode == 95) || //_
+					(keyCode >= 97 && keyCode <= 122)  //a-z
+				);
+    }
+
+    function filterNumberKeys(e) {
+        var evtobj = window.event ? event : e;
+        var keyCode = evtobj.keyCode;
+        return (keyCode >= 48 && keyCode <= 57); //solo i numeri
+    }
+ 
+      
+</script>
+</head>
+<body class='thebody' id="ManualSettingsDialog">
+
+<div id="div_inactive" style="background: transparent;position:relative;top:0;left:0;z-index:998;display:block;" >
+    <table width="100%">
+        <tr>
+            <td colspan="1" align="center" valign="middle"><h2>Configurazione Manuale</h2></td>          
+       </tr> 
+    </table>	
+	<fieldset id="layout_config_fieldset" style="margin:2px 2px 2px 2px;">
+		<legend>Video</legend> 											  
+        <table width="100%">
+            <tr> 
+                <td colspan="1" align="center" valign="bottom">Trasmissione</td>       
+                <td colspan="1" align="center" valign="bottom">Indirizzo di destinazione</td>
+                <td colspan="1" align="center" valign="bottom">Porta di destinazione</td>        
+            </tr>    
+            <tr>
+                <td align="center" valign="top">
+                   <input name="transmissionDescription" value="" size="60"  readonly="readonly" />
+                </td>            
+                <td align="center" valign="top">
+                    <input name="destAddress" value="" size="15"/>
+                </td>
+                <td align="center" valign="top">
+                    <input name="destPort" value="" size="6" onkeypress="return filterNumberKeys(event);"/>
+                </td>            
+            </tr>   
+            <tr>
+                <td colspan="1" align="center" valign="bottom">File SDP</td>            
+                <td colspan="2" align="center" valign="bottom">Titolo</td>
+            </tr> 
+            <tr>
+                <td colspan="1" align="center" valign="top">
+                    <input name="sdp" value="" size="30"/>
+                </td>              
+                <td colspan="2" align="center" valign="top">
+                    <input name="label" value="" size="50"/>
+                </td>                
+           </tr>                                      
+        </table>
+	</fieldset>
+    <fieldset id="Fieldset1" style="margin:2px 2px 2px 2px;">
+        <legend>Audio</legend> 
+         <table width="60%">
+            <tr>
+               <td align="center" valign="middle" rowspan="2">
+                    <select name='audioActive' id='audioActive' onchange="onChangeAudio();">
+                        <option value='1' >Audio attivo</option>
+                        <option value='0' >Nessun audio</option>
+                    </select>
+                </td>
+                <td colspan="1" align="center" valign="bottom">Porta di destinazione audio</td>
+            </tr>
+            <tr>             	
+                <td align="center" valign="top">
+                    <input name="destAudioPort" value="" size="6" onkeypress="return filterNumberKeys(event);"/>
+                </td>                   
+            </tr>             
+        </table>		            
+    </fieldset>  	
+    <fieldset id="Fieldset2" style="margin:2px 2px 2px 2px;">
+        <legend>Server FTP</legend> 											  
+        <table width="100%">
+            <tr>
+                <td colspan="1" align="center" valign="bottom">Protocollo</td>
+                <td colspan="1" align="center" valign="bottom">IP del Server</td>
+                <td colspan="1" align="center" valign="bottom">Cartella</td>
+            </tr>    
+            <tr>
+                <td align="center" valign="top">
+                    <select name='ftpProtocol' id='ftpProtocol' style="width:100px;">
+                        <option value='ftp' >FTP</option>
+                        <option value='sftp'>SFTP</option>
+                    </select>
+                </td>                                  
+                <td align="center" valign="top">
+                    <input name="ftpAddress" value=""/>
+                </td>
+                <td align="center" valign="top">
+                    <input name="ftpDir" value="" size="50"/>
+                </td>
+            </tr>  
+            <tr>                
+                <td colspan="1" align="center" valign="bottom">Username</td>
+                <td colspan="1" align="center" valign="bottom">Password</td>
+            </tr>                  
+            <tr>                                            
+                <td align="center" valign="top">
+                    <input name="ftpUser" value=""/>
+                </td>
+                <td align="center" valign="top">
+                    <input name="ftpPwd" value=""/>
+                </td>                
+           </tr>         
+        </table>
+    </fieldset>			
+</div>
+
+<div id="div1" style="background: transparent;position:relative;top:0;left:0;z-index:998;display:block;" >
+    
+    <table width="100%">
+        <tr>
+            <td align="left" valign="middle">
+                <img src="res:/PNG/#136" id="ButtonSettings" alt="Indietro" style="cursor:pointer" width="48px" height="48px"/>
+            </td>
+           <td align="right" valign="middle">
+                <img src="res:/PNG/#137" id="ButtonChangeSettings" onclick="saveSettings();" alt="Salva" style="cursor:pointer" width="48px" height="48px"/>
+            </td>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,121 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+<link type="text/css" rel="stylesheet" href="res:/CSS/#141" />
+<SCRIPT src="res:/JS/#140" type=text/javascript></SCRIPT>
+<script type="text/javascript">
+
+    function selectLanguage(langid) {
+        try {
+            window.external.cambiaLingua(langid);
+        } catch (e) { alert(e); }
+
+    }
+
+
+    function saveProfile() {
+        var profile;
+        try {
+            profile = document.getElementById('profile').value;
+
+            window.external.salvaProfiloCodec(profile);
+        } catch (e) { alert(e); }
+    }
+      
+</script>
+</head>
+<body class='thebody' id="SettingsDialog">
+    <fieldset style="margin:2px 2px 2px 2px;">
+        <table width="100%" cellpadding="3" cellspacing="3">
+            <tr>
+                <td colspan="1" align="center" valign="bottom" style="width:850px">Codificación y perfil de transmisión</td>
+               <td rowspan="2" align="left" valign="middle">
+                    <img src="res:/PNG/#137" id="ButtonChangeProfile" onclick="saveProfile();" alt="Save" style="cursor:pointer" width="48px" height="48px"/>
+               </td>                   
+            </tr>
+            <tr>
+                <td colspan="1" align="center" valign="top" style="width:850px">
+                    <div id="div_profile">
+                    <select name='profile' id='profile' style="width:800px;">
+                        <option value=''>Seleccionar..</option>
+                    </select>                     
+                    </div>
+                </td>
+                                 
+           </tr>                 
+        </table>                    
+    </fieldset>
+	<fieldset id="Fieldset3" style="margin:2px 2px 2px 2px;width:24%">										  
+        <table width="100%">
+            <tr>
+                <td colspan="1" align="center" valign="bottom">Adquisición de imágenes</td>
+            </tr>    
+            <tr>          
+                <td align="center" valign="top">
+                    <img src="res:/PNG/#138" id="ButtonGrabberSettings" alt="Configuración de captura de imagen" style="cursor:pointer" width="48px" height="48px"/>
+                </td>            
+           </tr>         
+        </table>
+	</fieldset>	
+	<fieldset id="Fieldset5" style="margin:2px 2px 2px 2px;width:24%">											  
+        <table width="100%">
+            <tr>
+                <td colspan="1" align="center" valign="bottom">Codificación</td>
+            </tr>    
+            <tr>          
+                <td align="center" valign="top">
+                    <img src="res:/PNG/#161" id="ButtonCodec" alt="Configuración de codificación" style="cursor:pointer" width="48px" height="48px"/>
+                </td>            
+           </tr>         
+        </table>
+	</fieldset>	
+	<fieldset id="Fieldset8" style="margin:2px 2px 2px 2px;width:24%">											  
+        <table width="100%">
+            <tr>
+                <td colspan="1" align="center" valign="bottom">Transmisión manual</td>
+            </tr>    
+            <tr>          
+                <td align="center" valign="top">
+                    <img src="res:/PNG/#162" id="ButtonManual" alt="Configuración manual de la transmisión" style="cursor:pointer" width="48px" height="48px"/>
+                </td>            
+           </tr>         
+        </table>
+	</fieldset>			
+	<fieldset id="Fieldset6" style="margin:2px 2px 2px 2px;width:24%">											  
+        <table width="100%">
+            <tr>
+                <td colspan="1" align="center" valign="bottom">Configuración avanzada</td>
+            </tr>    
+            <tr>          
+                <td align="center" valign="top">
+                    <img src="res:/PNG/#134" id="ButtonAdvanced" alt="Configuración avanzada" style="cursor:pointer" width="48px" height="48px"/>
+                </td>            
+           </tr>         
+        </table>
+	</fieldset>			
+	<fieldset id="Fieldset4" style="margin:2px 2px 2px 2px;width:24%">											  
+        <table width="100%">
+            <tr>
+                <td colspan="1" align="center" valign="bottom">Registro de producto</td>
+            </tr>    
+            <tr>          
+                <td align="center" valign="top">
+                    <img src="res:/PNG/#144" id="ButtonLicense" alt="Registro de producto" style="cursor:pointer" width="48px" height="48px"/>
+                </td>            
+           </tr>         
+        </table>
+	</fieldset>	
+    <div id="div_language">              
+    </div>	
+
+    <table width="100%">
+        <tr>
+            <td align="left" valign="middle">
+                <img src="res:/PNG/#136" id="ButtonMain" alt="Espalda" style="cursor:pointer" width="48px" height="48px"/>
+            </td>
+        </tr>
+    </table>
+
+
+</body>
+</html>
